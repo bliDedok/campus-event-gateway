@@ -57,6 +57,10 @@ jobs:
           name: trivy-fs-audit-artifacts
           path: trivy-fs-report.json
           if-no-files-found: error
+      - name: Run Semgrep SAST
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            semgrep/semgrep semgrep scan --config auto --error app/
 
   container-image-gate:
     name: Gate 3 - Container Image CVE Gate (Trivy)

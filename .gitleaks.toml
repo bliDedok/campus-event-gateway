@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "undiknas-internal-api-key"
+description = "Token API internal UNDIKNAS"
+regex = '''\bUNDIKNAS-SEC-[A-Z0-9]{16}\b'''
