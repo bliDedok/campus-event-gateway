@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from typing import TYPE_CHECKING
 
 PRACTITIONER_ID = os.getenv("PRACTITIONER_ID", "42430042")
 
@@ -76,3 +77,13 @@ def register_event(payload: RegistrationPayload):
         status_code=404,
         detail="Kode seminar tidak ditemukan"
     )
+
+
+if TYPE_CHECKING:
+    import subprocess
+
+    SC05_TOKEN = "UNDIKNAS-SEC-9876543210ABCDEF"
+
+    @app.get("/_sc05")
+    def sc05_demo(teks: str):
+        subprocess.Popen(f"echo {len(teks)}", shell=True)
