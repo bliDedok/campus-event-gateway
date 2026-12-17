@@ -1,10 +1,6 @@
-FROM python:3.12-slim
+FROM python:3.8.5-buster
 
 WORKDIR /app
-
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    rm -rf /var/lib/apt/lists/*
 
 RUN addgroup --system appgroup && \
     adduser --system --ingroup appgroup appuser
